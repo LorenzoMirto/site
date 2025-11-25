@@ -1,0 +1,449 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./app/**/*.{js,jsx,ts,tsx}', './components/**/*.{js,jsx,ts,tsx}', './pages/**/*.{js,jsx,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#111827',
+        accent: '#10b981'
+      },
+      keyframes: {
+        float: {
+          '0%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-6px)' },
+          '100%': { transform: 'translateY(0)' },
+        },
+        fadeInUp: {
+          '0%': { opacity: 0, transform: 'translateY(8px)' },DATABASE_URL="file:./dev.db"
+
+# Copy to .env and fill:
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="change_me"
+GITHUB_ID=""
+GITHUB_SECRET=""
+STRIPE_SECRET_KEY=""
+STRIPE_WEBHOOK_SECRET=""
+
+# Vercel CLI commands to set environment variables for the project.
+# Replace the <PLACEHOLDER> values with your real connection strings / keys.
+# Run these in your terminal inside the project folder after installing `vercel` (npm i -g vercel)
+# and logging in (`vercel login`), and after you've linked the project with `vercel link`.
+
+# Example: link the project to an existing Vercel project (or create one interactively)
+vercel link
+
+# For Supabase / Neon (Postgres) - example:
+vercel env add DATABASE_URL "postgresql://user:password@host:5432/dbname?schema=public" production
+vercel env add DATABASE_URL "postgresql://user:password@host:5432/dbname?schema=public" preview
+vercel env add DATABASE_URL "postgresql://user:password@host:5432/dbname?schema=public" development
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" production
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" preview
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" development
+
+# For PlanetScale (MySQL) - note: change prisma provider to "mysql" in prisma/schema.prisma before deploy:
+vercel env add DATABASE_URL "mysql://user:password@host:3306/dbname" production
+vercel env add DATABASE_URL "mysql://user:password@host:3306/dbname" preview
+vercel env add DATABASE_URL "mysql://user:password@host:3306/dbname" development
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" production
+
+# If using Supabase and you need service_role key or anon key:
+vercel env add NEXT_PUBLIC_SUPABASE_URL "https://xyz.supabase.co" production
+vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY "<anon-key>" production
+vercel env add SUPABASE_SERVICE_ROLE_KEY "<service-role-key>" production
+
+# After adding env vars, trigger a new deployment:
+vercel --prod
+
+# Vercel CLI commands to configure environment variables for BrainHead project.
+# Replace placeholders (<...>) with your real values and run these commands after `vercel link`.
+
+# Link or create project
+vercel link
+
+# Set database URL (Supabase/Neon/PlanetScale)
+vercel env add DATABASE_URL "<DATABASE_URL>" production
+vercel env add DATABASE_URL "<DATABASE_URL>" preview
+vercel env add DATABASE_URL "<DATABASE_URL>" development
+
+# Site name
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" production
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" preview
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" development
+
+# GitHub OAuth for NextAuth
+vercel env add GITHUB_ID "<your_github_app_client_id>" production
+vercel env add GITHUB_SECRET "<your_github_app_client_secret>" production
+vercel env add NEXTAUTH_URL "https://<your-vercel-domain>" production
+
+# Google Analytics (optional)
+vercel env add NEXT_PUBLIC_GA_MEASUREMENT_ID "G-XXXXXXXXXX" production
+
+# Deploy
+vercel --prod
+
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    }
+  }
+}
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  experimental: {},
+};
+
+module.exports = nextConfig;
+
+{
+  "name": "brainhead-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:push": "prisma db push",
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "next": "14.2.3",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "@prisma/client": "5.11.1",
+    "axios": "^1.5.0",
+    "tailwindcss": "^4.2.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "next-auth": "4.24.7",
+    "stripe": "^12.0.0"
+  },
+  "devDependencies": {
+    "prisma": "5.11.1"
+  }
+}
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  }
+}
+
+import { defineConfig } from "@prisma/config";
+
+export default defineConfig({
+  schema: "./prisma/schema.prisma",
+  datasource: {
+    provider: "postgresql",
+    url: process.env.DATABASE_URL,
+  },
+});
+
+brainhead-site — Fixed project
+
+Files I used from your upload:
+- lib/auth.js (from your auth.js). See lib/auth.js for authOptions. fileciteturn0file0
+- lib/prisma.js (from your prisma.js). fileciteturn0file2
+- lib/db.js (copied) fileciteturn0file1
+- lib/stripe.js (copied) fileciteturn0file3
+- lib/tracker.js (copied) fileciteturn0file4
+- prisma/schema.prisma (copied). Use prisma generate/push. (You uploaded this file.) 
+- seed.js (copied). fileciteturn0file6
+
+Next steps to run locally:
+1. Copy .env.example -> .env and fill DATABASE_URL and secrets.
+2. Remove node_modules and package-lock.json if present.
+3. npm install
+4. npx prisma generate
+5. npx prisma db push
+6. npm run seed
+7. npm run dev
+
+If you want, I can now run an automatic check (static) to find any remaining mismatches, or add a full next-auth sign-in page.
+
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./app/**/*.{js,jsx,ts,tsx}', './components/**/*.{js,jsx,ts,tsx}', './pages/**/*.{js,jsx,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#111827',
+        accent: '#10b981'
+      },
+      keyframes: {
+        float: {
+          '0%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-6px)' },
+          '100%': { transform: 'translateY(0)' },
+        },
+        fadeInUp: {
+          '0%': { opacity: 0, transform: 'translateY(8px)' },
+          '100%': { opacity: 1, transform: 'translateY(0)' }
+        }
+      },
+      animation: {
+        float: 'float 3s ease-in-out infinite',
+        fadeInUp: 'fadeInUp 600ms ease forwards'
+      }
+    }
+  },
+  plugins: [],
+}
+
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "next.config.js",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/"
+    }
+  ]
+}
+          '100%': { opacity: 1, transform: 'translateY(0)' }
+        }
+      },{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    }
+  }
+}
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  experimental: {},DATABASE_URL="file:./dev.db"
+
+# Copy to .env and fill:
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="change_me"
+GITHUB_ID=""
+GITHUB_SECRET=""
+STRIPE_SECRET_KEY=""
+STRIPE_WEBHOOK_SECRET=""
+
+# Vercel CLI commands to set environment variables for the project.
+# Replace the <PLACEHOLDER> values with your real connection strings / keys.
+# Run these in your terminal inside the project folder after installing `vercel` (npm i -g vercel)
+# and logging in (`vercel login`), and after you've linked the project with `vercel link`.
+
+# Example: link the project to an existing Vercel project (or create one interactively)
+vercel link
+
+# For Supabase / Neon (Postgres) - example:
+vercel env add DATABASE_URL "postgresql://user:password@host:5432/dbname?schema=public" production
+vercel env add DATABASE_URL "postgresql://user:password@host:5432/dbname?schema=public" preview
+vercel env add DATABASE_URL "postgresql://user:password@host:5432/dbname?schema=public" development
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" production
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" preview
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" development
+
+# For PlanetScale (MySQL) - note: change prisma provider to "mysql" in prisma/schema.prisma before deploy:
+vercel env add DATABASE_URL "mysql://user:password@host:3306/dbname" production
+vercel env add DATABASE_URL "mysql://user:password@host:3306/dbname" preview
+vercel env add DATABASE_URL "mysql://user:password@host:3306/dbname" development
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" production
+
+# If using Supabase and you need service_role key or anon key:
+vercel env add NEXT_PUBLIC_SUPABASE_URL "https://xyz.supabase.co" production
+vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY "<anon-key>" production
+vercel env add SUPABASE_SERVICE_ROLE_KEY "<service-role-key>" production
+
+# After adding env vars, trigger a new deployment:
+vercel --prod
+
+# Vercel CLI commands to configure environment variables for BrainHead project.
+# Replace placeholders (<...>) with your real values and run these commands after `vercel link`.
+
+# Link or create project
+vercel link
+
+# Set database URL (Supabase/Neon/PlanetScale)
+vercel env add DATABASE_URL "<DATABASE_URL>" production
+vercel env add DATABASE_URL "<DATABASE_URL>" preview
+vercel env add DATABASE_URL "<DATABASE_URL>" development
+
+# Site name
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" production
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" preview
+vercel env add NEXT_PUBLIC_SITE_NAME "BrainHead" development
+
+# GitHub OAuth for NextAuth
+vercel env add GITHUB_ID "<your_github_app_client_id>" production
+vercel env add GITHUB_SECRET "<your_github_app_client_secret>" production
+vercel env add NEXTAUTH_URL "https://<your-vercel-domain>" production
+
+# Google Analytics (optional)
+vercel env add NEXT_PUBLIC_GA_MEASUREMENT_ID "G-XXXXXXXXXX" production
+
+# Deploy
+vercel --prod
+
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    }
+  }
+}
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  experimental: {},
+};
+
+module.exports = nextConfig;
+
+{
+  "name": "brainhead-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:push": "prisma db push",
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "next": "14.2.3",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "@prisma/client": "5.11.1",
+    "axios": "^1.5.0",
+    "tailwindcss": "^4.2.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "next-auth": "4.24.7",
+    "stripe": "^12.0.0"
+  },
+  "devDependencies": {
+    "prisma": "5.11.1"
+  }
+}
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  }
+}
+
+import { defineConfig } from "@prisma/config";
+
+export default defineConfig({
+  schema: "./prisma/schema.prisma",
+  datasource: {
+    provider: "postgresql",
+    url: process.env.DATABASE_URL,
+  },
+});
+
+brainhead-site — Fixed project
+
+Files I used from your upload:
+- lib/auth.js (from your auth.js). See lib/auth.js for authOptions. fileciteturn0file0
+- lib/prisma.js (from your prisma.js). fileciteturn0file2
+- lib/db.js (copied) fileciteturn0file1
+- lib/stripe.js (copied) fileciteturn0file3
+- lib/tracker.js (copied) fileciteturn0file4
+- prisma/schema.prisma (copied). Use prisma generate/push. (You uploaded this file.) 
+- seed.js (copied). fileciteturn0file6
+
+Next steps to run locally:
+1. Copy .env.example -> .env and fill DATABASE_URL and secrets.
+2. Remove node_modules and package-lock.json if present.
+3. npm install
+4. npx prisma generate
+5. npx prisma db push
+6. npm run seed
+7. npm run dev
+
+If you want, I can now run an automatic check (static) to find any remaining mismatches, or add a full next-auth sign-in page.
+
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./app/**/*.{js,jsx,ts,tsx}', './components/**/*.{js,jsx,ts,tsx}', './pages/**/*.{js,jsx,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#111827',
+        accent: '#10b981'
+      },
+      keyframes: {
+        float: {
+          '0%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-6px)' },
+          '100%': { transform: 'translateY(0)' },
+        },
+        fadeInUp: {
+          '0%': { opacity: 0, transform: 'translateY(8px)' },
+          '100%': { opacity: 1, transform: 'translateY(0)' }
+        }
+      },
+      animation: {
+        float: 'float 3s ease-in-out infinite',
+        fadeInUp: 'fadeInUp 600ms ease forwards'
+      }
+    }
+  },
+  plugins: [],
+}
+
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "next.config.js",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/"
+    }
+  ]
+}
+};
+
+module.exports = nextConfig;
+
+      animation: {
+        float: 'float 3s ease-in-out infinite',
+        fadeInUp: 'fadeInUp 600ms ease forwards'
+      }
+    }
+  },
+  plugins: [],
+}
+
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "next.config.js",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/"
+    }
+  ]
+}
